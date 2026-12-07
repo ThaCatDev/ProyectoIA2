@@ -1,0 +1,5 @@
+juego,modo,valor_estado_inicial,valor_decimal,nodos_totales,nodos_max,nodos_min,nodos_azar,hojas,aciertos_memo,segundos,ventaja
+cripta,sin memo (minimax puro),27/1024,0.026367,635762,48332,6068,186659,394703,0,2.902,ventaja del PNJ (Nigromante)
+cripta,con memo,27/1024,0.026367,19033,1493,737,7493,9310,5194,0.125,ventaja del PNJ (Nigromante)
+dragon,sin memo (minimax puro),1/18,0.055556,37617,3659,631,16940,16387,0,0.136,ventaja del PNJ (Guardián)
+dragon,con memo,1/18,0.055556,6657,640,209,3326,2482,824,0.034,ventaja del PNJ (Guardián)

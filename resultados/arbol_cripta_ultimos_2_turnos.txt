@@ -1,0 +1,148 @@
+Partida real de La cripta del nigromante (semilla 2026, persona voraz vs PNJ minimax)
+  turno 1 (Paladín): Golpe sagrado  ->  el ataque falla, no pasa nada
+  turno 2 (Nigromante): Maldición  ->  el ataque falla, no pasa nada
+  turno 3 (Paladín): Golpe sagrado  ->  el nigromante recibe 6 de daño
+  turno 4 (Nigromante): Drenar vida  ->  el paladín pierde 1 PV y el nigromante recupera 1
+  turno 5 (Paladín): Golpe sagrado  ->  el ataque falla, no pasa nada
+  turno 6 (Nigromante): Maldición  ->  el paladín recibe 6 de daño
+Resultado final: pasaron los 6 turnos (5 PV del paladín contra 6 del nigromante) (utilidad 1)
+
+Árbol de los dos últimos turnos, desde el estado antes del turno 5.
+MAX = decide el PNJ, MIN = decide la persona, Q = valor esperado de la acción, V = valor del nodo.
+
+MIN [t4] Paladín 11PV, Nigromante 6PV, poción=sí, drenar=no   V = -1
+  Acción Escudo  [directo]  Q = -1
+    p=1  sin dado
+        MAX [t5] Paladín 11PV(E), Nigromante 6PV, poción=sí, drenar=no   V = -1
+          Acción Escudo  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] Paladín 11PV(E), Nigromante 6PV(E), poción=sí, drenar=no  -> utilidad -1
+          Acción Rayo  [AZAR]  Q = -1
+            p=3/4  d4 sale 1,2,3
+                HOJA [t6] Paladín 11PV, Nigromante 6PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 4
+                HOJA [t6] Paladín 10PV, Nigromante 6PV, poción=sí, drenar=no  -> utilidad -1
+          Acción Maldición  [AZAR]  Q = -1
+            p=1/2  d6 sale 1,2,3
+                HOJA [t6] Paladín 11PV(E), Nigromante 6PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/2  d6 sale 4,5,6
+                HOJA [t6] Paladín 8PV, Nigromante 6PV, poción=sí, drenar=no  -> utilidad -1
+  Acción Espada  [AZAR]  Q = -7/8
+    p=1/4  d4 sale 1
+        MAX [t5] Paladín 11PV, Nigromante 5PV, poción=sí, drenar=no   V = -1/2
+          Acción Escudo  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] Paladín 11PV, Nigromante 5PV(E), poción=sí, drenar=no  -> utilidad -1
+          Acción Rayo  [AZAR]  Q = -1
+            p=1/4  d4 sale 1
+                HOJA [t6] Paladín 10PV, Nigromante 5PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 2
+                HOJA [t6] Paladín 9PV, Nigromante 5PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 3
+                HOJA [t6] Paladín 8PV, Nigromante 5PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 4
+                HOJA [t6] Paladín 7PV, Nigromante 5PV, poción=sí, drenar=no  -> utilidad -1
+          Acción Maldición  [AZAR]  Q = -1/2
+            p=1/2  d6 sale 1,2,3
+                HOJA [t6] Paladín 11PV, Nigromante 5PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/2  d6 sale 4,5,6
+                HOJA [t6] Paladín 5PV, Nigromante 5PV, poción=sí, drenar=no  -> utilidad 0
+    p=1/4  d4 sale 2
+        MAX [t5] Paladín 11PV, Nigromante 4PV, poción=sí, drenar=no   V = -1
+          Acción Escudo  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] Paladín 11PV, Nigromante 4PV(E), poción=sí, drenar=no  -> utilidad -1
+          Acción Rayo  [AZAR]  Q = -1
+            p=1/4  d4 sale 1
+                HOJA [t6] Paladín 10PV, Nigromante 4PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 2
+                HOJA [t6] Paladín 9PV, Nigromante 4PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 3
+                HOJA [t6] Paladín 8PV, Nigromante 4PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 4
+                HOJA [t6] Paladín 7PV, Nigromante 4PV, poción=sí, drenar=no  -> utilidad -1
+          Acción Maldición  [AZAR]  Q = -1
+            p=1/2  d6 sale 1,2,3
+                HOJA [t6] Paladín 11PV, Nigromante 4PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/2  d6 sale 4,5,6
+                HOJA [t6] Paladín 5PV, Nigromante 4PV, poción=sí, drenar=no  -> utilidad -1
+    p=1/4  d4 sale 3
+        MAX [t5] Paladín 11PV, Nigromante 3PV, poción=sí, drenar=no   V = -1
+          Acción Escudo  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] Paladín 11PV, Nigromante 3PV(E), poción=sí, drenar=no  -> utilidad -1
+          Acción Rayo  [AZAR]  Q = -1
+            p=1/4  d4 sale 1
+                HOJA [t6] Paladín 10PV, Nigromante 3PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 2
+                HOJA [t6] Paladín 9PV, Nigromante 3PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 3
+                HOJA [t6] Paladín 8PV, Nigromante 3PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 4
+                HOJA [t6] Paladín 7PV, Nigromante 3PV, poción=sí, drenar=no  -> utilidad -1
+          Acción Maldición  [AZAR]  Q = -1
+            p=1/2  d6 sale 1,2,3
+                HOJA [t6] Paladín 11PV, Nigromante 3PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/2  d6 sale 4,5,6
+                HOJA [t6] Paladín 5PV, Nigromante 3PV, poción=sí, drenar=no  -> utilidad -1
+    p=1/4  d4 sale 4
+        MAX [t5] Paladín 11PV, Nigromante 2PV, poción=sí, drenar=no   V = -1
+          Acción Escudo  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] Paladín 11PV, Nigromante 2PV(E), poción=sí, drenar=no  -> utilidad -1
+          Acción Rayo  [AZAR]  Q = -1
+            p=1/4  d4 sale 1
+                HOJA [t6] Paladín 10PV, Nigromante 2PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 2
+                HOJA [t6] Paladín 9PV, Nigromante 2PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 3
+                HOJA [t6] Paladín 8PV, Nigromante 2PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 4
+                HOJA [t6] Paladín 7PV, Nigromante 2PV, poción=sí, drenar=no  -> utilidad -1
+          Acción Maldición  [AZAR]  Q = -1
+            p=1/2  d6 sale 1,2,3
+                HOJA [t6] Paladín 11PV, Nigromante 2PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/2  d6 sale 4,5,6
+                HOJA [t6] Paladín 5PV, Nigromante 2PV, poción=sí, drenar=no  -> utilidad -1
+  Acción Golpe sagrado  [AZAR]  Q = -1/2
+    p=1/2  d6 sale 1,2,3
+        MAX [t5] Paladín 11PV, Nigromante 6PV, poción=sí, drenar=no   V = 0
+          Acción Escudo  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] Paladín 11PV, Nigromante 6PV(E), poción=sí, drenar=no  -> utilidad -1
+          Acción Rayo  [AZAR]  Q = -1
+            p=1/4  d4 sale 1
+                HOJA [t6] Paladín 10PV, Nigromante 6PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 2
+                HOJA [t6] Paladín 9PV, Nigromante 6PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 3
+                HOJA [t6] Paladín 8PV, Nigromante 6PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 4
+                HOJA [t6] Paladín 7PV, Nigromante 6PV, poción=sí, drenar=no  -> utilidad -1
+          Acción Maldición  [AZAR]  Q = 0
+            p=1/2  d6 sale 1,2,3
+                HOJA [t6] Paladín 11PV, Nigromante 6PV, poción=sí, drenar=no  -> utilidad -1
+            p=1/2  d6 sale 4,5,6
+                HOJA [t6] Paladín 5PV, Nigromante 6PV, poción=sí, drenar=no  -> utilidad 1
+    p=1/2  d6 sale 4,5,6
+        HOJA [t5] Paladín 11PV, Nigromante 0PV, poción=sí, drenar=no  -> utilidad -1
+  Acción Poción  [AZAR]  Q = -1/2
+    p=1  d4 sale 1,2,3,4
+        MAX [t5] Paladín 12PV, Nigromante 6PV, poción=no, drenar=no   V = -1/2
+          Acción Escudo  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] Paladín 12PV, Nigromante 6PV(E), poción=no, drenar=no  -> utilidad -1
+          Acción Rayo  [AZAR]  Q = -1
+            p=1/4  d4 sale 1
+                HOJA [t6] Paladín 11PV, Nigromante 6PV, poción=no, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 2
+                HOJA [t6] Paladín 10PV, Nigromante 6PV, poción=no, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 3
+                HOJA [t6] Paladín 9PV, Nigromante 6PV, poción=no, drenar=no  -> utilidad -1
+            p=1/4  d4 sale 4
+                HOJA [t6] Paladín 8PV, Nigromante 6PV, poción=no, drenar=no  -> utilidad -1
+          Acción Maldición  [AZAR]  Q = -1/2
+            p=1/2  d6 sale 1,2,3
+                HOJA [t6] Paladín 12PV, Nigromante 6PV, poción=no, drenar=no  -> utilidad -1
+            p=1/2  d6 sale 4,5,6
+                HOJA [t6] Paladín 6PV, Nigromante 6PV, poción=no, drenar=no  -> utilidad 0

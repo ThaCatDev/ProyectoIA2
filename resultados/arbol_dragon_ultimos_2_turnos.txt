@@ -1,0 +1,165 @@
+Partida real de La guarida del dragón (semilla 2027, persona voraz vs PNJ minimax)
+  turno 1 (Pícaro): Caminar -> sala 2  ->  camina haciendo ruido
+  turno 2 (Guardián): Patrullar -> sala 4  ->  patrulla
+  turno 3 (Pícaro): Caminar -> sala 4  ->  camina sin hacer ruido
+  turno 4 (Guardián): Atrapar  ->  falla
+  turno 5 (Pícaro): Caminar -> sala 3  ->  camina haciendo ruido
+  turno 6 (Guardián): Lanzar red  ->  ¡captura al pícaro!
+Resultado final: el guardián capturó al pícaro (utilidad 1)
+
+Árbol de los dos últimos turnos, desde el estado antes del turno 5.
+MAX = decide el PNJ, MIN = decide la persona, Q = valor esperado de la acción, V = valor del nodo.
+
+MIN [t4] pícaro sala 4, guardián sala 4, ruido 1, tesoro 3 [2, 4]   V = -1
+  Acción Caminar -> sala 2  [AZAR]  Q = 0
+    p=1/3  d6 sale 1,2
+        MAX [t5] pícaro sala 2, guardián sala 4, ruido 2, tesoro 3 [2, 4]   V = 0
+          Acción Patrullar -> sala 2  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 2, guardián sala 2, ruido 2, tesoro 3 [2, 4]  -> utilidad -1
+          Acción Patrullar -> sala 3  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 2, guardián sala 3, ruido 2, tesoro 3 [2, 4]  -> utilidad -1
+          Acción Patrullar -> sala 5  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 2, guardián sala 5, ruido 2, tesoro 3 [2, 4]  -> utilidad -1
+          Acción Lanzar red  [AZAR]  Q = 0
+            p=1/2  d6 sale 1,2,3
+                HOJA [t6] pícaro sala 2, guardián sala 4, ruido 2, tesoro 3 [2, 4]  -> utilidad -1
+            p=1/2  d6 sale 4,5,6
+                HOJA [t6] pícaro sala 2, guardián sala 4, ruido 2, tesoro 3 [2, 4], CAPTURADO  -> utilidad 1
+          Acción Esperar  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 2, guardián sala 4, ruido 2, tesoro 3 [2, 4]  -> utilidad -1
+    p=2/3  d6 sale 3,4,5,6
+        MAX [t5] pícaro sala 2, guardián sala 4, ruido 1, tesoro 3 [2, 4]   V = 0
+          Acción Patrullar -> sala 2  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 2, guardián sala 2, ruido 1, tesoro 3 [2, 4]  -> utilidad -1
+          Acción Patrullar -> sala 3  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 2, guardián sala 3, ruido 1, tesoro 3 [2, 4]  -> utilidad -1
+          Acción Patrullar -> sala 5  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 2, guardián sala 5, ruido 1, tesoro 3 [2, 4]  -> utilidad -1
+          Acción Lanzar red  [AZAR]  Q = 0
+            p=1/2  d6 sale 1,2,3
+                HOJA [t6] pícaro sala 2, guardián sala 4, ruido 1, tesoro 3 [2, 4]  -> utilidad -1
+            p=1/2  d6 sale 4,5,6
+                HOJA [t6] pícaro sala 2, guardián sala 4, ruido 1, tesoro 3 [2, 4], CAPTURADO  -> utilidad 1
+          Acción Esperar  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 2, guardián sala 4, ruido 1, tesoro 3 [2, 4]  -> utilidad -1
+  Acción Caminar -> sala 3  [AZAR]  Q = 0
+    p=1/3  d6 sale 1,2
+        MAX [t5] pícaro sala 3, guardián sala 4, ruido 2, tesoro 4 [2, 3, 4]   V = 0
+          Acción Patrullar -> sala 2  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 3, guardián sala 2, ruido 2, tesoro 4 [2, 3, 4]  -> utilidad -1
+          Acción Patrullar -> sala 3  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 3, guardián sala 3, ruido 2, tesoro 4 [2, 3, 4]  -> utilidad -1
+          Acción Patrullar -> sala 5  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 3, guardián sala 5, ruido 2, tesoro 4 [2, 3, 4]  -> utilidad -1
+          Acción Lanzar red  [AZAR]  Q = 0
+            p=1/2  d6 sale 1,2,3
+                HOJA [t6] pícaro sala 3, guardián sala 4, ruido 2, tesoro 4 [2, 3, 4]  -> utilidad -1
+            p=1/2  d6 sale 4,5,6
+                HOJA [t6] pícaro sala 3, guardián sala 4, ruido 2, tesoro 4 [2, 3, 4], CAPTURADO  -> utilidad 1
+          Acción Esperar  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 3, guardián sala 4, ruido 2, tesoro 4 [2, 3, 4]  -> utilidad -1
+    p=2/3  d6 sale 3,4,5,6
+        MAX [t5] pícaro sala 3, guardián sala 4, ruido 1, tesoro 4 [2, 3, 4]   V = 0
+          Acción Patrullar -> sala 2  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 3, guardián sala 2, ruido 1, tesoro 4 [2, 3, 4]  -> utilidad -1
+          Acción Patrullar -> sala 3  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 3, guardián sala 3, ruido 1, tesoro 4 [2, 3, 4]  -> utilidad -1
+          Acción Patrullar -> sala 5  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 3, guardián sala 5, ruido 1, tesoro 4 [2, 3, 4]  -> utilidad -1
+          Acción Lanzar red  [AZAR]  Q = 0
+            p=1/2  d6 sale 1,2,3
+                HOJA [t6] pícaro sala 3, guardián sala 4, ruido 1, tesoro 4 [2, 3, 4]  -> utilidad -1
+            p=1/2  d6 sale 4,5,6
+                HOJA [t6] pícaro sala 3, guardián sala 4, ruido 1, tesoro 4 [2, 3, 4], CAPTURADO  -> utilidad 1
+          Acción Esperar  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 3, guardián sala 4, ruido 1, tesoro 4 [2, 3, 4]  -> utilidad -1
+  Acción Caminar -> sala 5  [AZAR]  Q = 0
+    p=1/3  d6 sale 1,2
+        MAX [t5] pícaro sala 5, guardián sala 4, ruido 2, tesoro 4 [2, 4, 5]   V = 0
+          Acción Patrullar -> sala 2  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 5, guardián sala 2, ruido 2, tesoro 4 [2, 4, 5]  -> utilidad -1
+          Acción Patrullar -> sala 3  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 5, guardián sala 3, ruido 2, tesoro 4 [2, 4, 5]  -> utilidad -1
+          Acción Patrullar -> sala 5  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 5, guardián sala 5, ruido 2, tesoro 4 [2, 4, 5]  -> utilidad -1
+          Acción Lanzar red  [AZAR]  Q = 0
+            p=1/2  d6 sale 1,2,3
+                HOJA [t6] pícaro sala 5, guardián sala 4, ruido 2, tesoro 4 [2, 4, 5]  -> utilidad -1
+            p=1/2  d6 sale 4,5,6
+                HOJA [t6] pícaro sala 5, guardián sala 4, ruido 2, tesoro 4 [2, 4, 5], CAPTURADO  -> utilidad 1
+          Acción Esperar  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 5, guardián sala 4, ruido 2, tesoro 4 [2, 4, 5]  -> utilidad -1
+    p=2/3  d6 sale 3,4,5,6
+        MAX [t5] pícaro sala 5, guardián sala 4, ruido 1, tesoro 4 [2, 4, 5]   V = 0
+          Acción Patrullar -> sala 2  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 5, guardián sala 2, ruido 1, tesoro 4 [2, 4, 5]  -> utilidad -1
+          Acción Patrullar -> sala 3  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 5, guardián sala 3, ruido 1, tesoro 4 [2, 4, 5]  -> utilidad -1
+          Acción Patrullar -> sala 5  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 5, guardián sala 5, ruido 1, tesoro 4 [2, 4, 5]  -> utilidad -1
+          Acción Lanzar red  [AZAR]  Q = 0
+            p=1/2  d6 sale 1,2,3
+                HOJA [t6] pícaro sala 5, guardián sala 4, ruido 1, tesoro 4 [2, 4, 5]  -> utilidad -1
+            p=1/2  d6 sale 4,5,6
+                HOJA [t6] pícaro sala 5, guardián sala 4, ruido 1, tesoro 4 [2, 4, 5], CAPTURADO  -> utilidad 1
+          Acción Esperar  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 5, guardián sala 4, ruido 1, tesoro 4 [2, 4, 5]  -> utilidad -1
+  Acción Correr -> sala 1  [directo]  Q = -1
+    p=1  sin dado
+        MAX [t5] pícaro sala 1, guardián sala 4, ruido 2, tesoro 3 [2, 4]   V = -1
+          Acción Patrullar -> sala 2  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 1, guardián sala 2, ruido 2, tesoro 3 [2, 4]  -> utilidad -1
+          Acción Patrullar -> sala 3  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 1, guardián sala 3, ruido 2, tesoro 3 [2, 4]  -> utilidad -1
+          Acción Patrullar -> sala 5  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 1, guardián sala 5, ruido 2, tesoro 3 [2, 4]  -> utilidad -1
+          Acción Esperar  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 1, guardián sala 4, ruido 2, tesoro 3 [2, 4]  -> utilidad -1
+  Acción Esconderse  [directo]  Q = -1/3
+    p=1  sin dado
+        MAX [t5] pícaro sala 4(oculto), guardián sala 4, ruido 1, tesoro 3 [2, 4]   V = -1/3
+          Acción Patrullar -> sala 2  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 4(oculto), guardián sala 2, ruido 1, tesoro 3 [2, 4]  -> utilidad -1
+          Acción Patrullar -> sala 3  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 4(oculto), guardián sala 3, ruido 1, tesoro 3 [2, 4]  -> utilidad -1
+          Acción Patrullar -> sala 5  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 4(oculto), guardián sala 5, ruido 1, tesoro 3 [2, 4]  -> utilidad -1
+          Acción Atrapar  [AZAR]  Q = -1/3
+            p=2/3  d6 sale 1,2,3,4
+                HOJA [t6] pícaro sala 4(oculto), guardián sala 4, ruido 1, tesoro 3 [2, 4]  -> utilidad -1
+            p=1/3  d6 sale 5,6
+                HOJA [t6] pícaro sala 4(oculto), guardián sala 4, ruido 1, tesoro 3 [2, 4], CAPTURADO  -> utilidad 1
+          Acción Esperar  [directo]  Q = -1
+            p=1  sin dado
+                HOJA [t6] pícaro sala 4(oculto), guardián sala 4, ruido 1, tesoro 3 [2, 4]  -> utilidad -1

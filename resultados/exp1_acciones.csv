@@ -1,0 +1,9 @@
+juego,primera_accion_persona,valor,valor_decimal,es_la_mejor
+cripta,Escudo,59/512,0.115234,
+cripta,Espada,89/1024,0.086914,
+cripta,Golpe sagrado,27/1024,0.026367,SI
+cripta,Poción,67/128,0.523438,
+dragon,Caminar -> sala 2,1/18,0.055556,SI
+dragon,Caminar -> sala 3,10/27,0.370370,
+dragon,Correr -> sala 4,1/18,0.055556,SI
+dragon,Esconderse,1/2,0.500000,
