@@ -1,24 +1,10 @@
-# Universidad del Valle
-## Escuela de Ingeniería de Sistemas y Computación
-### Introducción a la Inteligencia Artificial
-
-<br><br><br>
-
 # Proyecto: juego de rol con minimax con decisiones aleatorias
-
-<br><br><br>
 
 **Integrantes:**
 
-- ______________________________
-- ______________________________
-- ______________________________
-
-<br><br>
-
-**Fecha de entrega:** 12 de diciembre
-
-<br><br><br>
+- Marlen Lizeth Estrada López 202359494
+- Juan esteban perez ramirez	202459486
+- Scarllys del Valle Vallecilla Caicedo	202459608
 
 ---
 
