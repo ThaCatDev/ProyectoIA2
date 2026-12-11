@@ -17,6 +17,8 @@ from partida import Observador
 from reglas import MAX_TURNOS, PERSONA, PNJ
 
 
+# Excepción propia para cuando el usuario escribe "q". Así se puede salir del
+# juego desde cualquier punto sin usar exit() dentro del bucle de la partida.
 class SalirDelJuego(Exception):
     pass
 
@@ -27,12 +29,14 @@ def _si(b):
     return "sí" if b else "no"
 
 
+# Convierte un estado del juego en un texto organizado para mostrar por consola.
 def render_cripta(e):
     esc = lambda b: "ESCUDO ACTIVO" if b else "sin escudo"
     return (f"  Paladín    (tú)  : {e.pv_paladin:>2}/{cr.PV_PALADIN} PV | {esc(e.escudo_paladin):<13} | poción: {'disponible' if e.pocion else 'usada'}\n"
             f"  Nigromante (PNJ) : {e.pv_nigromante:>2}/{cr.PV_NIGROMANTE} PV | {esc(e.escudo_nigromante):<13} | drenar vida: {'disponible' if e.drenar else 'usado'}")
 
 
+# Muestra una representación breve del estado para usarla dentro del árbol de decisiones.
 def resumen_cripta(e):
     return (f"[t{e.turno}] Paladín {e.pv_paladin}PV{'(E)' if e.escudo_paladin else ''}, "
             f"Nigromante {e.pv_nigromante}PV{'(E)' if e.escudo_nigromante else ''}, "
@@ -40,6 +44,8 @@ def resumen_cripta(e):
 
 
 def render_dragon(e):
+    # Dibuja una línea por sala indicando quién está ahí, si hay tesoro y
+    # a qué salas se puede ir.
     lineas = []
     for s in dr.SALAS:
         marcas = []
@@ -60,6 +66,9 @@ def resumen_dragon(e):
             f"ruido {e.ruido}, tesoro {dr.puntos_tesoro(e)} {sorted(e.recogidos)}{', CAPTURADO' if e.capturado else ''}")
 
 
+# Diccionarios que se buscan con el id del juego ("cripta" o "dragon"). Gracias
+# a esto el resto del archivo no necesita if/else según el escenario: agregar un
+# juego nuevo solo requiere añadir su entrada aquí.
 RENDER = {"cripta": render_cripta, "dragon": render_dragon}
 RESUMEN = {"cripta": resumen_cripta, "dragon": resumen_dragon}
 
@@ -70,6 +79,7 @@ REGLAS_TEXTO = {
                "Ganas si, tras 6 turnos, tienes 3 o más puntos de tesoro sin ser atrapado ni llegar a ruido 3."),
 }
 
+# Diccionario que relaciona acciones con una explicación breve para el jugador humano.
 AYUDA_ACCIONES = {
     cr.ESCUDO: "el siguiente daño se reduce en 3 (no se puede si ya está activo)",
     cr.ESPADA: "daño d4, siempre acierta",
@@ -89,11 +99,14 @@ AYUDA_ACCIONES = {
 
 
 def _num(v: Fraction) -> str:
+    # Muestra el valor como fracción exacta y también en decimal, por ejemplo
+    # "27/1024 (+0.026)", para poder comparar con los cálculos a mano del informe.
     return f"{str(v):>6}  ({float(v):+.3f})"
 
 
 # ---------- jugador humano --------------------------------------------------
 
+# Imprime todas las acciones disponibles y solicita que el usuario elija una por número.
 class JugadorHumano(Jugador):
     nombre = "Humano"
 
@@ -113,6 +126,8 @@ class JugadorHumano(Jugador):
 
 # ---------- observador que muestra la partida --------------------------------
 
+# Aquí se usa el patrón Observador de partida.py: esta clase redefine los tres
+# ganchos (antes de elegir, después del turno y al terminar) para imprimir la partida.
 class ObservadorConsola(Observador):
     def __init__(self, juego, semilla=None):
         self.juego = juego
@@ -129,6 +144,9 @@ class ObservadorConsola(Observador):
 
     def despues_de_turno(self, turno):
         d = turno.decision
+        # Solo en los turnos del PNJ con minimax hay valores para mostrar: el valor
+        # esperado de cada acción (la elegida lleva "*") y las estadísticas de la
+        # búsqueda, como nodos recorridos, nodos reutilizados de la memoria y tiempo.
         if turno.quien == PNJ and d.valores is not None:
             print("\n  Análisis del PNJ (valor = +1 gana el PNJ, -1 gana la persona):")
             for accion, valor in d.valores:
@@ -145,6 +163,7 @@ class ObservadorConsola(Observador):
         print(f"  Resultado: {r.texto}")
 
     def al_terminar(self, resultado):
+        # Se muestra la semilla para poder repetir exactamente la misma partida.
         print("\n" + "=" * 70)
         print("ESTADO FINAL")
         print(RENDER[self.juego.id](resultado.estado_final))
@@ -165,16 +184,26 @@ def intro(juego):
 
 def arbol_texto(juego, estado) -> str:
     """Árbol completo desde 'estado' hasta el final. Cada nodo muestra su valor V."""
+    # Esta función repite a mano el cálculo de expectiminimax, pero en vez de
+    # devolver solo el valor, va armando el texto del árbol. Sirve para
+    # comparar con los árboles calculados a mano en el informe.
     resumen = RESUMEN[juego.id]
 
     def construir(e, sangria):
+        # Devuelve (valor del nodo, líneas de texto). Es recursiva: cada nivel
+        # del árbol se dibuja con 8 espacios más de sangría.
         pad = " " * sangria
+        # Caso base: si el juego terminó, el valor del nodo es su utilidad (hoja).
         if juego.es_terminal(e):
             u = Fraction(juego.utilidad(e))
             return u, [f"{pad}HOJA {resumen(e)}  -> utilidad {u}"]
+        
+        # El PNJ es el que maximiza (nodo MAX) y la persona la que minimiza (nodo MIN).
         es_max = juego.quien_juega(e) == PNJ
         cuerpo, valores = [], []
         for accion in juego.acciones_legales(e):
+            # Se agrupan los resultados que llevan al mismo estado, sumando sus
+            # probabilidades (por ejemplo, varias caras del dado pueden dar el mismo resultado).
             grupos = {}
             for r in juego.resultados_crudos(e, accion):
                 g = grupos.setdefault(r.estado, [Fraction(0), [], r.dado])
@@ -183,6 +212,7 @@ def arbol_texto(juego, estado) -> str:
             sub, q = [], Fraction(0)
             for hijo, (p, caras, dado) in grupos.items():
                 v_hijo, lineas_hijo = construir(hijo, sangria + 8)
+                # Nodo de azar: Q es el promedio ponderado (valor esperado) de los hijos.
                 q += p * v_hijo
                 etiqueta = f"p={p}" + (f"  {dado} sale {','.join(map(str, caras))}" if dado else "  sin dado")
                 sub.append(f"{pad}    {etiqueta}")
@@ -191,6 +221,8 @@ def arbol_texto(juego, estado) -> str:
             cuerpo.append(f"{pad}  Acción {accion}  [{tipo_azar}]  Q = {q}")
             cuerpo.extend(sub)
             valores.append(q)
+
+        # Regla de minimax: MAX se queda con el mayor valor de sus acciones y MIN con el menor.
         v = max(valores) if es_max else min(valores)
         cabecera = f"{pad}{'MAX' if es_max else 'MIN'} {resumen(e)}   V = {v}"
         return v, [cabecera] + cuerpo
